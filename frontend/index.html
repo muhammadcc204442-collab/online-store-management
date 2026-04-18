@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Online Store</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #e3f2fd;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #0d47a1;
+    }
+
+    .card {
+      background: white;
+      margin: 10px;
+      padding: 15px;
+      border-left: 5px solid #2196f3;
+      border-radius: 8px;
+    }
+
+    button {
+      background: red;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🛍️ Online Store</h1>
+
+<div id="products"></div>
+
+<script>
+function loadProducts() {
+  fetch("http://localhost:8080/api/products")
+  .then(res => res.json())
+  .then(data => {
+    let container = document.getElementById("products");
+    container.innerHTML = "";
+
+    data.forEach(p => {
+      let div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <h3>${p.name}</h3>
+        <p>Price: ${p.price}</p>
+        <button onclick="deleteProduct(${p.id})">Delete</button>
+      `;
+      container.appendChild(div);
+    });
+  });
+}
+
+function deleteProduct(id) {
+  fetch(`http://localhost:8080/api/products/${id}`, {
+    method: "DELETE"
+  }).then(() => loadProducts());
+}
+
+loadProducts();
+</script>
+
+</body>
+</html>
